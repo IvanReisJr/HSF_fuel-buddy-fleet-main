@@ -48,8 +48,9 @@ O frontend rodará em `http://localhost:5173`.
 
 ## Funcionalidades
 
-- **Multi-tenancy**: Usuários vinculados a uma `Sede`.
-- **Gestão Completa**: CRUD de Veículos, Abastecimentos, Serviços e Despesas.
+- **Multi-tenancy**: Usuários vinculados a uma `Sede` com isolamento de dados rigoroso.
+- **Controle de Acesso (RBAC)**: Perfis de **Administrador** (Gestão Completa) e **Motorista** (Lançamento Rápido).
+- **Gestão Completa**: CRUD de Veículos, Abastecimentos, Serviços, Despesas e Equipe.
 - **Dashboard Ativo**: Indicadores chaves (KPIs), Gráficos mensais e Resumo de Frota.
-- **Relatórios**: Exportação de dados em CSV.
-- **API**: Endpoint de teste em `/api/hello-world/`.
+- **Relatórios Profissionais**: Exportação de dados em PDF (Performance de Veículo e Resumo de Frota) e CSV.
+- **API**: RESTful API documentada e segura.

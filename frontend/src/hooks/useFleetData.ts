@@ -197,6 +197,16 @@ export const useFleetData = () => {
     }
   };
 
+  const generateDemoData = async () => {
+    try {
+      await api.post('/vehicles/generate_demo_data/');
+      await fetchData();
+    } catch (error) {
+      console.error('Error generating demo data:', error);
+      throw error;
+    }
+  };
+
   const addExpenseRecord = async (data: any) => {
     try {
       const payload = {
@@ -413,6 +423,7 @@ export const useFleetData = () => {
     addFuelRecord,
     addServiceRecord,
     addExpenseRecord,
+    generateDemoData,
     updateVehicle,
     updateFuelRecord,
     updateServiceRecord,

@@ -143,29 +143,32 @@ export const generateDashboardReport = async (
 ) => {
   const doc = new jsPDF();
 
-  // Tentar carregar logo
+  // Tentar carregar logo centralizada
   try {
     const logoData = await getImageData(logoHsf);
-    doc.addImage(logoData, 'PNG', 14, 10, 25, 25);
+    // Centralizar logo: A4 width = 210mm. Imagem 30mm. (210 - 30) / 2 = 90
+    doc.addImage(logoData, 'PNG', 90, 10, 30, 30);
   } catch (e) {
     console.error('Erro ao carregar logo:', e);
   }
 
   // Cabeçalho
   doc.setFontSize(22);
-  doc.text('Transportes HSF', 105, 20, { align: 'center' });
+  doc.setFont('helvetica', 'bold');
+  doc.text('Transportes HSF', 105, 50, { align: 'center' });
   
   doc.setFontSize(16);
-  doc.text('Resumo Mensal da Frota', 105, 30, { align: 'center' });
+  doc.setFont('helvetica', 'normal');
+  doc.text('Resumo Mensal da Frota', 105, 60, { align: 'center' });
   doc.setFontSize(12);
-  doc.text(`Período: ${month}/${year}`, 105, 38, { align: 'center' });
+  doc.text(`Período: ${month}/${year}`, 105, 68, { align: 'center' });
 
   // KPIs
   doc.setFontSize(14);
-  doc.text(`Custo por KM (CPK) Geral: ${formatCurrency(cpk)}/km`, 14, 55);
+  doc.text(`Custo por KM (CPK) Geral: ${formatCurrency(cpk)}/km`, 14, 85);
 
   // Tabela de Performance
-  doc.text('Desempenho dos Veículos', 14, 70);
+  doc.text('Desempenho dos Veículos', 14, 95);
 
   // Ordenar por eficiência (km/L)
   const sortedVehicles = [...vehiclePerformance].sort((a, b) => b.kmPerLiter - a.kmPerLiter);
@@ -178,17 +181,45 @@ export const generateDashboardReport = async (
   ]);
 
   autoTable(doc, {
-    startY: 75,
+    startY: 100,
     head: [['Placa', 'Veículo', 'Consumo Médio', 'Custo Total']],
     body: tableData,
-    theme: 'striped',
-    headStyles: { fillColor: [41, 128, 185] },
+    theme: 'striped', // Zebrada (padrão do autoTable é striped, mas garantindo)
+    styles: {
+      fillColor: [245, 245, 245], // Cinza bem claro para o "zebrado"
+      textColor: [0, 0, 0],
+      fontSize: 11,
+    },
+    alternateRowStyles: {
+      fillColor: [255, 255, 255], // Branco
+    },
+    headStyles: { 
+      fillColor: [41, 128, 185], // Azul HSF
+      textColor: [255, 255, 255],
+      fontStyle: 'bold' 
+    },
     columnStyles: {
       0: { fontStyle: 'bold' },
-      2: { halign: 'right' },
-      3: { halign: 'right' }
+      2: { halign: 'right', fontStyle: 'bold' }, // Destaque em negrito Média
+      3: { halign: 'right', fontStyle: 'bold' }  // Destaque em negrito Custo Total
     }
   });
+
+  // Rodapé
+  const pageCount = (doc as any).internal.getNumberOfPages();
+  doc.setFontSize(10);
+  doc.setTextColor(100);
+  const now = format(new Date(), 'dd/MM/yyyy HH:mm', { locale: ptBR });
+  
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.text(
+      `Relatório gerado automaticamente pelo Sistema Fuel Buddy Fleet - ${now}`,
+      105,
+      285,
+      { align: 'center' }
+    );
+  }
 
   // Save
   doc.save(`resumo_frota_${month}_${year}.pdf`);

@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Truck, Fuel, Wrench, Receipt, LogOut } from 'lucide-react';
+import { LayoutDashboard, Truck, Fuel, Wrench, Receipt, LogOut, Users, KeyRound } from 'lucide-react';
 import logoHsf from '@/assets/Associacao_Lar_Sao_Francisco.png';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
@@ -11,6 +11,8 @@ const navItems = [
   { href: '/fuel', icon: Fuel, label: 'Combustível' },
   { href: '/services', icon: Wrench, label: 'Serviços' },
   { href: '/expenses', icon: Receipt, label: 'Despesas' },
+  { href: '/team', icon: Users, label: 'Equipe' },
+  { href: '/change-password', icon: KeyRound, label: 'Alterar Senha' },
 ];
 
 export function Sidebar() {
@@ -19,8 +21,8 @@ export function Sidebar() {
 
   const filteredNavItems = navItems.filter(item => {
     if (user?.role === 'DRIVER') {
-      // Motoristas não veem Dashboard nem Financeiro (Despesas)
-      return !['/dashboard', '/expenses'].includes(item.href);
+      // Motoristas não veem Dashboard, Financeiro (Despesas) nem Equipe
+      return !['/dashboard', '/expenses', '/team'].includes(item.href);
     }
     return true;
   });

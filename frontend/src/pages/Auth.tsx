@@ -5,24 +5,18 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import logoHsf from '@/assets/Associacao_Lar_Sao_Francisco.png';
 
 export default function Auth() {
-  const { user, loading, signIn, signUp } = useAuth();
+  const { user, loading, signIn } = useAuth();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Login form state
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
-
-  // Signup form state
-  const [signupEmail, setSignupEmail] = useState('');
-  const [signupPassword, setSignupPassword] = useState('');
-  const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
 
   if (loading) {
     return (
@@ -46,52 +40,8 @@ export default function Auth() {
       toast({
         variant: 'destructive',
         title: 'Erro ao entrar',
-        description: 'Email ou senha incorretos.',
+        description: error.message || 'Usuário ou senha inválidos.',
       });
-    }
-
-    setIsSubmitting(false);
-  };
-
-  const handleSignup = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (signupPassword !== signupConfirmPassword) {
-      toast({
-        variant: 'destructive',
-        title: 'Erro',
-        description: 'As senhas não coincidem.',
-      });
-      return;
-    }
-
-    if (signupPassword.length < 6) {
-      toast({
-        variant: 'destructive',
-        title: 'Erro',
-        description: 'A senha deve ter pelo menos 6 caracteres.',
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    const { error } = await signUp(signupEmail, signupPassword);
-
-    if (error) {
-      toast({
-        variant: 'destructive',
-        title: 'Erro ao criar conta',
-        description: error.message,
-      });
-    } else {
-      toast({
-        title: 'Conta criada!',
-        description: 'Você já pode fazer login.',
-      });
-      setSignupEmail('');
-      setSignupPassword('');
-      setSignupConfirmPassword('');
     }
 
     setIsSubmitting(false);
@@ -99,110 +49,55 @@ export default function Auth() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-muted p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="flex justify-center mb-4">
+      <Card className="w-full max-w-md shadow-lg border-muted-foreground/20">
+        <CardHeader className="text-center pb-2">
+          <div className="flex justify-center mb-6">
             <img 
               src={logoHsf} 
               alt="Logo Transportes HSF" 
-              className="max-h-32 w-auto mx-auto mb-4 rounded-xl object-contain bg-white shadow-md"
+              className="h-[150px] w-auto mx-auto rounded-xl object-contain"
             />
           </div>
-          <CardTitle className="text-2xl">Transportes HSF</CardTitle>
-          <CardDescription>Sistema de Gestão de Frota</CardDescription>
+          <CardTitle className="text-2xl font-bold text-foreground">Transportes HSF</CardTitle>
+          <CardDescription className="text-muted-foreground">Sistema de Gestão de Frota</CardDescription>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="login" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="login">Entrar</TabsTrigger>
-              <TabsTrigger value="signup">Criar Conta</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="login">
-              <form onSubmit={handleLogin} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="login-email">Usuário ou Email</Label>
-                  <Input
-                    id="login-email"
-                    type="text"
-                    placeholder="admin"
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="login-password">Senha</Label>
-                  <Input
-                    id="login-password"
-                    type="password"
-                    placeholder="••••••••"
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full" disabled={isSubmitting}>
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Entrando...
-                    </>
-                  ) : (
-                    'Entrar'
-                  )}
-                </Button>
-              </form>
-            </TabsContent>
-
-            <TabsContent value="signup">
-              <form onSubmit={handleSignup} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="signup-email">Email</Label>
-                  <Input
-                    id="signup-email"
-                    type="email"
-                    placeholder="seu@email.com"
-                    value={signupEmail}
-                    onChange={(e) => setSignupEmail(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="signup-password">Senha</Label>
-                  <Input
-                    id="signup-password"
-                    type="password"
-                    placeholder="••••••••"
-                    value={signupPassword}
-                    onChange={(e) => setSignupPassword(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="signup-confirm-password">Confirmar Senha</Label>
-                  <Input
-                    id="signup-confirm-password"
-                    type="password"
-                    placeholder="••••••••"
-                    value={signupConfirmPassword}
-                    onChange={(e) => setSignupConfirmPassword(e.target.value)}
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full" disabled={isSubmitting}>
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Criando conta...
-                    </>
-                  ) : (
-                    'Criar Conta'
-                  )}
-                </Button>
-              </form>
-            </TabsContent>
-          </Tabs>
+          <form onSubmit={handleLogin} className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="login-email">Usuário</Label>
+              <Input
+                id="login-email"
+                type="text"
+                placeholder="Digite seu usuário"
+                value={loginEmail}
+                onChange={(e) => setLoginEmail(e.target.value)}
+                required
+                className="h-11"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="login-password">Senha</Label>
+              <Input
+                id="login-password"
+                type="password"
+                placeholder="••••••••"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                required
+                className="h-11"
+              />
+            </div>
+            <Button type="submit" className="w-full h-11 text-base" disabled={isSubmitting}>
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Entrando...
+                </>
+              ) : (
+                'Entrar'
+              )}
+            </Button>
+          </form>
         </CardContent>
       </Card>
     </div>

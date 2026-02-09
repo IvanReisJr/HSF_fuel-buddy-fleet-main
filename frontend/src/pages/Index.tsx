@@ -37,8 +37,20 @@ export default function Index() {
     isLoading,
     addFuelRecord,
     addServiceRecord,
-    addExpenseRecord
+    addExpenseRecord,
+    generateDemoData
   } = useFleetData();
+
+  const handleGenerateDemoData = async () => {
+      if (confirm('Tem certeza que deseja gerar dados fictícios? Isso criará 5 veículos e 20 abastecimentos.')) {
+          try {
+            await generateDemoData();
+            alert('Dados gerados com sucesso!');
+          } catch (e) {
+            alert('Erro ao gerar dados.');
+          }
+      }
+  };
 
   const stats = getMonthlyStats(selectedYear, selectedMonth);
   const totalCost = (stats?.fuelCost || 0) + (stats?.serviceCost || 0) + (stats?.expenseCost || 0);
@@ -122,6 +134,10 @@ export default function Index() {
             <AddServiceDialog vehicles={vehicles || []} onAdd={addServiceRecord} />
             <AddExpenseDialog vehicles={vehicles || []} onAdd={addExpenseRecord} />
             
+            <Button variant="destructive" size="sm" onClick={handleGenerateDemoData} title="Gerar Dados Fictícios">
+              Gerar Dados
+            </Button>
+
             <Button variant="outline" size="icon" onClick={handleExportDashboard} title="Exportar PDF">
               <FileText className="h-4 w-4" />
             </Button>

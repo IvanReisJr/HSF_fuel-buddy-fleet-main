@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import Auth from '@/pages/Auth';
+import ChangePassword from '@/pages/ChangePassword';
 import Index from '@/pages/Index';
 import DriverHome from '@/pages/DriverHome';
 import Vehicles from '@/pages/Vehicles';
@@ -9,6 +10,7 @@ import VehicleDetail from '@/pages/VehicleDetail';
 import Fuel from '@/pages/Fuel';
 import Services from '@/pages/Services';
 import Expenses from '@/pages/Expenses';
+import Team from '@/pages/Team';
 import Simulation from '@/pages/Simulation';
 import NotFound from '@/pages/NotFound';
 
@@ -30,6 +32,14 @@ function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Auth />} />
+          <Route 
+            path="/change-password" 
+            element={
+              <ProtectedRoute>
+                <ChangePassword />
+              </ProtectedRoute>
+            } 
+          />
           <Route 
             path="/driver-home" 
             element={
@@ -83,6 +93,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <Expenses />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/team" 
+            element={
+              <ProtectedRoute>
+                <Team />
               </ProtectedRoute>
             } 
           />
