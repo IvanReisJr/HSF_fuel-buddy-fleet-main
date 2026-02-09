@@ -12,6 +12,8 @@ services:
     ports:
       - "5432:5432"
     restart: always
+    networks:
+      - app-network
 
   backend:
     build: ./backend
@@ -25,6 +27,8 @@ services:
     depends_on:
       - db
     restart: always
+    networks:
+      - app-network
 
   frontend:
     build:
@@ -40,6 +44,12 @@ services:
     depends_on:
       - backend
     restart: always
+    networks:
+      - app-network
 
 volumes:
   postgres_data:
+
+networks:
+  app-network:
+    driver: bridge
