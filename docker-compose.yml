@@ -41,6 +41,7 @@ services:
       - "5173:5173"
     environment:
       - CHOKIDAR_USEPOLLING=true
+      - VITE_API_URL=http://${SERVER_IP}:8000/api
     depends_on:
       - backend
     restart: always

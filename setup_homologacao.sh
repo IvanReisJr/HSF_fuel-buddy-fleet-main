@@ -22,14 +22,18 @@ echo "[3/5] Executando Migrations..."
 docker-compose exec -T backend python manage.py migrate
 
 # 4. Criar Superusuário Admin
-# Usuário: admin / Senha: admin / Email: admin@hsf.com.br
-echo "[4/5] Criando Superusuário (admin/admin)..."
-docker-compose exec -T backend sh -c "export DJANGO_SUPERUSER_PASSWORD=admin && python manage.py createsuperuser --noinput --username admin --email admin@hsf.com.br" || echo "Superusuário já existe ou erro na criação."
+# Usuário: admin / Senha: hsf123456 / Email: admin@hsf.com.br
+echo "[4/5] Criando Superusuário (admin/hsf123456)..."
+docker-compose exec -T backend sh -c "export DJANGO_SUPERUSER_PASSWORD=hsf123456 && python manage.py createsuperuser --noinput --username admin --email admin@hsf.com.br" || echo "Superusuário já existe ou erro na criação."
 
 # 5. Popular Sedes Padrão
 echo "[5/5] Populando Sedes Padrão..."
 docker-compose exec -T backend python manage.py populate_sedes
 
+# 6. Garantir senha do Admin
+echo "[6/6] Atualizando senha do Admin para hsf123456..."
+docker-compose exec -T backend python fix_admin_pass.py
+
 echo "=== Setup Concluído com Sucesso! ==="
-echo "Backend disponível em: http://<IP-DO-SERVIDOR>:8000"
+echo "Backend disponível em: http://<IP-DO-SERVIDOR>:8019"
 echo "Frontend disponível em: http://<IP-DO-SERVIDOR>:5173"
